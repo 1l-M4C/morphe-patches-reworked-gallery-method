@@ -1,6 +1,6 @@
-# 👋🧩 Morphe Patches template
+# 👋🧩 Leoo0x1 Morphe Patches
 
-Template repository for Morphe Patches.
+Morphe patches for apps I use.
 
 ## ❓ About
 
@@ -10,9 +10,9 @@ Patches for apps I like.
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/Leoo0x1/morphe-patches
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=Leoo0x1/morphe-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
@@ -147,4 +147,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Leoo0x1 Patches are licensed under the [GNU General Public License v3.0](LICENSE)

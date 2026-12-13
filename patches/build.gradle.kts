@@ -13,14 +13,13 @@ plugins {
 group = "app.template"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        name = "Leoo0x1 Patches"
+        description = "Morphe patches for apps I use"
+        source = "https://github.com/Leoo0x1/morphe-patches"
+        author = "Leoo0x1"
+        contact = "https://github.com/Leoo0x1/morphe-patches/issues"
+        website = "https://github.com/Leoo0x1/morphe-patches"
         license = "GPLv3"
     }
 }
