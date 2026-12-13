@@ -1,3 +1,9 @@
+## [1.1.0-dev.1](https://github.com/Leoo0x1/morphe-patches/compare/v1.0.0...v1.1.0-dev.1) (2026-12-13)
+
+### ✨ New Features
+
+* **discord:** add Discord 351.11 privacy patches ([a668b93](https://github.com/Leoo0x1/morphe-patches/commit/a668b93175991c771b10b970f3784148326a7838))
+
 ## 1.0.0 (2026-12-13)
 
 ### ✨ New Features
