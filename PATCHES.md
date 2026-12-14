@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`dev`) · **16 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0** (`dev`) · **24 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -33,7 +33,15 @@
 
 | Patch | Details |
 |---|---|
+| **Block telemetry and AI hosts** | Adds a network security config with an empty trust anchor for ClientTracing, C2PA registration/timestamping, Camera Coach (Pixel Daimon) and Google Analytics hosts, so TLS connections to them fail inside the camera app. Other destinations, including Aratea model downloads, are not affected. |
+| **Disable Camera Coach** | Disables Pixel Camera's Camera Coach (Gemini / Pixel Daimon) at its master feature flag: the Phenotype key is renamed so the shipped config cannot override it, and its default is changed from true to false. The Coach guidance UI and its AI request paths stay off. |
+| **Disable Content Credentials (C2PA)** | Forces Pixel Camera's C2PA Content Credentials feature gate off, so the app no longer provisions hardware-backed keys, requests C2PA certificates or timestamps from Google, or embeds Content Credentials metadata in captured media. |
+| **Disable Google Primes telemetry** | Stops Pixel Camera's Google Primes stack from initialising its metric collectors, logging network and app events, transmitting Clearcut metric snapshots (including lifeboat crash uploads) and capturing native crashes. The camera still captures and processes photos normally. |
+| **Disable app backup** | Turns off Android backup and removes Pixel Camera's custom backup agent, so its settings, databases and serialised camera data can no longer be uploaded through cloud backup or copied during device transfer. |
+| **Disable optional background components** | Disables legacy Google Analytics v4, the Compose preview debug activity, retail-demo and Pact camera servers, Wear remote control, the Sideline camera-HAL updater and KeepAlive prewarm jobs. Wear remote shutter, Google Photos camera-server integration and retail-demo mode stop working; the camera itself is unaffected. |
+| **Harden exported components** | Stops other apps from accessing Pixel Camera's exported debug providers, Pact camera server, Wear remote control, ProcessingBoost/retail demo services and store marketing deep-link alias. The components keep working inside the app. |
 | **Open gallery instead of Google Photos** | Makes the thumbnail and review-photo buttons open the system image gallery instead of requiring Google Photos. A plain implicit VIEW intent with MIME type image/jpeg shows Android's Open-with resolver with Just once / Always, remembers the chosen gallery, and opens the gallery's all-media browser with photos and videos, so the Photos required dialog no longer appears. |
+| **Remove privacy-invasive permissions** | Removes 19 permissions Pixel Camera only needs for geotagging, nearby Wi-Fi/local network features, Wear casting, the Sideline HAL updater, Primes storage metrics, Camera Coach (AICore) and C2PA timestamps. Camera, microphone and media permissions stay so the app still opens and captures normally. |
 
 ---
 

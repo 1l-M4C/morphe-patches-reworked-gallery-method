@@ -1,11 +1,16 @@
 package app.leoo0x1.patches.pixelcamera.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.extensions.newLabel
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 /**
  * The method [name] of [classDescriptor] with the given smali [parameterTypes].
@@ -29,6 +34,43 @@ internal fun mutableMethod(
  */
 internal val MutableMethod.implementationOrThrow: MutableMethodImplementation
     get() = implementation ?: throw PatchException("The method $definingClass->$name has no body.")
+
+/**
+ * Makes a void method return immediately without doing anything. The original body stays as
+ * unreachable code, which keeps its labels, try blocks and register frame valid.
+ */
+internal fun MutableMethod.stubVoid() = addInstructions(0, "return-void")
+
+/**
+ * Makes a method with a primitive or object return type return 0 or null. The original body
+ * stays as unreachable code, which keeps its labels, try blocks and register frame valid.
+ */
+internal fun MutableMethod.stubReturnValue() {
+    val returnInstruction = if (returnType.startsWith("L") || returnType.startsWith("[")) {
+        "return-object v0"
+    } else {
+        "return v0"
+    }
+
+    addInstructions(0, "const/4 v0, 0x0\n$returnInstruction")
+}
+
+/**
+ * Replaces the first `const-string` instruction holding [oldValue] with one holding
+ * [newValue], keeping the register the original instruction wrote to.
+ */
+internal fun MutableMethod.replaceConstString(oldValue: String, newValue: String) {
+    val index = implementationOrThrow.instructions.indexOfFirst { instruction ->
+        instruction is ReferenceInstruction &&
+            (instruction.reference as? StringReference)?.string == oldValue
+    }
+    if (index < 0) {
+        throw PatchException("The method $definingClass->$name has no string \"$oldValue\".")
+    }
+
+    val register = getInstruction<OneRegisterInstruction>(index).registerA
+    replaceInstruction(index, "const-string v$register, \"$newValue\"")
+}
 
 /**
  * Replaces the body with an implicit `ACTION_VIEW` image intent that starts the
