@@ -33,7 +33,7 @@
 
 | Patch | Details |
 |---|---|
-| **Open gallery instead of Google Photos** | Makes the thumbnail and review-photo buttons open the system image gallery instead of requiring Google Photos. A plain implicit VIEW intent with MIME type image/* shows Android's Open-with resolver with Just once / Always and remembers the chosen gallery, so the Photos required dialog no longer appears. |
+| **Open gallery instead of Google Photos** | Makes the thumbnail and review-photo buttons open the system image gallery instead of requiring Google Photos. A plain implicit VIEW intent with MIME type image/jpeg shows Android's Open-with resolver with Just once / Always, remembers the chosen gallery, and opens the gallery's all-media browser with photos and videos, so the Photos required dialog no longer appears. |
 
 ---
 

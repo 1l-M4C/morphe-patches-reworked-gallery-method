@@ -12,15 +12,18 @@ import app.morphe.patcher.patch.patch
  * `setPackage("com.google.android.apps.photos")`.
  *
  * Both entry points are replaced with a generic implicit image-view intent, so the
- * system gallery (or any installed image viewer) opens instead.
+ * system gallery (or any installed image viewer) opens instead. The concrete
+ * `image/jpeg` type matches the same image wildcard filters but makes AOSP Gallery open
+ * its all-media Albums view (photos and videos) instead of the photos-only view.
  */
 @Suppress("unused")
 val openSystemGalleryPatch = patch(
     name = "Open gallery instead of Google Photos",
     description = "Makes the thumbnail and review-photo buttons open the system image " +
         "gallery instead of requiring Google Photos. A plain implicit VIEW intent with " +
-        "MIME type image/* shows Android's Open-with resolver with Just once / Always " +
-        "and remembers the chosen gallery, so the Photos required dialog no longer appears."
+        "MIME type image/jpeg shows Android's Open-with resolver with Just once / " +
+        "Always, remembers the chosen gallery, and opens the gallery's all-media " +
+        "browser with photos and videos, so the Photos required dialog no longer appears."
 ) {
     compatibleWith(COMPATIBILITY_PIXEL_CAMERA)
 

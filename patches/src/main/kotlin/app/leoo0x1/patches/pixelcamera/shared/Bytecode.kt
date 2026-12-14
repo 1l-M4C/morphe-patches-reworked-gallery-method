@@ -35,7 +35,13 @@ internal val MutableMethod.implementationOrThrow: MutableMethodImplementation
  * system image gallery, without a package, data URI or chooser wrapper.
  *
  * Android's resolver then offers every installed image/gallery app with "Just once" /
- * "Always" and remembers the choice. The `startActivity` call is wrapped in a
+ * "Always" and remembers the choice. The concrete `image/jpeg` type still matches the
+ * same image wildcard filters in the resolver, but AOSP Gallery's
+ * `GalleryUtils.determineTypeBits()` only treats the exact image wildcard as
+ * photos-only; a concrete type falls through to the all-media view, so videos are
+ * listed too.
+ *
+ * The `startActivity` call is wrapped in a
  * `try/catch (ActivityNotFoundException)` instead of calling `resolveActivity()`:
  * the app's `<queries>` block does not declare `VIEW` for image MIME types, so
  * `resolveActivity()` returns null on Android 11+ even though starting the implicit
@@ -58,7 +64,7 @@ internal fun MutableMethod.replaceWithGalleryLaunch(
             new-instance v0, Landroid/content/Intent;
             const-string v1, "android.intent.action.VIEW"
             invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-            const-string v1, "image/*"
+            const-string v1, "image/jpeg"
             invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
             iget-object v1, p0, Lmbw;->h:Landroid/app/Activity;
         """
