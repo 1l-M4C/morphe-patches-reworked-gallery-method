@@ -308,6 +308,33 @@
       "options": []
     },
     {
+      "name": "Open gallery instead of Google Photos",
+      "description": "Makes the thumbnail and review-photo buttons open the system image gallery instead of requiring Google Photos. A plain implicit VIEW intent with MIME type image/* shows Android's Open-with resolver with Just once / Always and remembers the chosen gallery, so the Photos required dialog no longer appears.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.GoogleCamera",
+          "name": "Pixel Camera",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "11.3.038.1034874806.21",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 37,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove Google Analytics components",
       "description": "Removes the Firebase and Google Analytics background services and the datatransport upload machinery that ships with them. Push notifications are not affected; check the app after applying in case a library expects the component.",
       "default": false,

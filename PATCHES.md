@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **15 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0** (`dev`) · **16 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -24,6 +24,16 @@
 | **Remove Google Analytics components** | Removes the Firebase and Google Analytics background services and the datatransport upload machinery that ships with them. Push notifications are not affected; check the app after applying in case a library expects the component. |
 | **Remove debug artifacts** | Deletes React Native development sample pages and coroutines debug resources that ship in the release build, and clears the internal build server address that is exposed as a string resource. |
 | **Remove privacy-invasive permissions** | Removes the permissions Discord only needs for contact sync, advertising ID, install attribution, the in-call overlay and OEM cross-app data access. Reading contacts, the advertising ID and the install referrer then fail closed. |
+
+---
+
+## Pixel Camera (com.google.android.GoogleCamera)
+
+**Supported versions:** `11.3.038.1034874806.21`
+
+| Patch | Details |
+|---|---|
+| **Open gallery instead of Google Photos** | Makes the thumbnail and review-photo buttons open the system image gallery instead of requiring Google Photos. A plain implicit VIEW intent with MIME type image/* shows Android's Open-with resolver with Just once / Always and remembers the chosen gallery, so the Photos required dialog no longer appears. |
 
 ---
 
