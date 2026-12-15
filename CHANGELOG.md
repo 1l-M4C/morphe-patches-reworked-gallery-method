@@ -1,3 +1,14 @@
+## [1.2.0-dev.1](https://github.com/Leoo0x1/morphe-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **pixelcamera:** add Pixel Camera privacy and hardening patches ([fe2e74d](https://github.com/Leoo0x1/morphe-patches/commit/fe2e74d4177f7b01ce22b5442f918a3b9e0dd716))
+* **pixelcamera:** open system gallery instead of Google Photos ([975141e](https://github.com/Leoo0x1/morphe-patches/commit/975141e14d0145630e291af9cb9cdd6ced5b84b2))
+
+### 🐛 Bug Fixes
+
+* **pixelcamera:** show videos in gallery with image/jpeg intent ([f476484](https://github.com/Leoo0x1/morphe-patches/commit/f4764845e083c82afb1163c8baf2cbf5ed73fadb))
+
 ## [1.1.0](https://github.com/Leoo0x1/morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-14)
 
 ### ✨ New Features
