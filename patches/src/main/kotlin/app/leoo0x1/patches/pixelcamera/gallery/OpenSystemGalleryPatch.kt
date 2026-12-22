@@ -2,6 +2,7 @@ package app.leoo0x1.patches.pixelcamera.gallery
 
 import app.leoo0x1.patches.pixelcamera.shared.Constants.COMPATIBILITY_PIXEL_CAMERA
 import app.leoo0x1.patches.pixelcamera.shared.mutableMethod
+import app.leoo0x1.patches.pixelcamera.shared.implementationOrThrow
 import app.leoo0x1.patches.pixelcamera.shared.replaceConstString
 import app.leoo0x1.patches.pixelcamera.shared.stubReturnValue
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -83,6 +84,9 @@ val openSystemGalleryPatch = patch(
                     queries.appendChild("intent") {
                         appendChild("action") {
                             setAttribute("android:name", reviewAction)
+                        }
+                        appendChild("data") {
+                            setAttribute("android:mimeType", "image/*")
                         }
                     }
                 }
