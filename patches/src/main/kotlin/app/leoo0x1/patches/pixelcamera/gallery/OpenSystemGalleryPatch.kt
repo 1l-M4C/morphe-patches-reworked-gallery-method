@@ -3,6 +3,7 @@ package app.leoo0x1.patches.pixelcamera.gallery
 import app.leoo0x1.patches.pixelcamera.shared.Constants.COMPATIBILITY_PIXEL_CAMERA
 import app.leoo0x1.patches.pixelcamera.shared.mutableMethod
 import app.leoo0x1.patches.pixelcamera.shared.implementationOrThrow
+import app.leoo0x1.patches.pixelcamera.shared.ensureRegisters
 import app.leoo0x1.patches.pixelcamera.shared.replaceConstString
 import app.leoo0x1.patches.pixelcamera.shared.stubReturnValue
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -64,6 +65,29 @@ val openSystemGalleryPatch = patch(
         // Photos is no longer required, so treat the review service as enabled/not paused.
         mutableMethod("Lthz;", "c").addInstructions(0, "const/4 v0, 0x1\nreturn v0")
         mutableMethod("Lthz;", "d").stubReturnValue()
+
+        // Carry the selected primary URI in ClipData as well as Intent.data so Android
+        // propagates the temporary read grant to compatible gallery activities.
+        val launchReview = mutableMethod(
+            "Lmbw;",
+            "e",
+            "Landroid/content/Intent;",
+            "Landroid/view/View;",
+            "Landroid/graphics/Bitmap;"
+        )
+        launchReview.ensureRegisters(2)
+        launchReview.addInstructions(
+            0,
+            """
+                invoke-virtual {p1}, Landroid/content/Intent;->getData()Landroid/net/Uri;
+                move-result-object v0
+                invoke-static {v0}, Landroid/content/ClipData;->newRawUri(Ljava/lang/CharSequence;Landroid/net/Uri;)Landroid/content/ClipData;
+                move-result-object v1
+                invoke-virtual {p1, v1}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
+                const/4 v0, 0x1
+                invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+            """.trimIndent()
+        )
 
         // resolveActivity() is subject to Android 11+ package visibility. Declare
         // queries by action, not by package, so all compatible gallery handlers are visible.
