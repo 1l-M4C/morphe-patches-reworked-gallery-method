@@ -16,9 +16,8 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 @Suppress("unused")
 val openSystemGalleryPatch = patch(
     name = "Open gallery instead of Google Photos",
-    description = "Routes Pixel Camera's standard REVIEW and REVIEW_SECURE intents " +
-        "directly to com.nobloat.gallery while preserving the selected-photo URI and " +
-        "temporary read permission."
+    description = "Routes Pixel Camera's thumbnail review intent to NoBloat Gallery by package name, " +
+        "preserving the selected-photo URI and temporary read permission."
 ) {
     compatibleWith(COMPATIBILITY_PIXEL_CAMERA)
 
