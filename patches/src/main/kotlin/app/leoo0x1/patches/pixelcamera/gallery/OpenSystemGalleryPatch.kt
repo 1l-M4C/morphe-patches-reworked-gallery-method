@@ -3,7 +3,6 @@ package app.leoo0x1.patches.pixelcamera.gallery
 import app.leoo0x1.patches.pixelcamera.shared.Constants.COMPATIBILITY_PIXEL_CAMERA
 import app.leoo0x1.patches.pixelcamera.shared.mutableMethod
 import app.leoo0x1.patches.pixelcamera.shared.implementationOrThrow
-import app.leoo0x1.patches.pixelcamera.shared.ensureRegisters
 import app.leoo0x1.patches.pixelcamera.shared.replaceConstString
 import app.leoo0x1.patches.pixelcamera.shared.stubReturnValue
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -14,19 +13,6 @@ import app.morphe.patcher.patch.resourceXml
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-/**
- * Keeps Pixel Camera's original review flow (including the selected media URI and
- * filmstrip transition), but removes the hard dependency on Google Photos.
- *
- * The camera's review-intent factory has a proprietary Photos/Mars mode and pins the
- * intent to the Photos package. We force the standard Android REVIEW actions and remove
- * the package pin. Manifest queries make handlers for those standard actions visible to
- * resolveActivity() on Android 11+.
- *
- * The small thz compatibility shim makes the existing Photos availability checks pass
- * without requiring Photos: it reads Pixel Camera's own PackageInfo for the version
- * comparison, reports the review handler as enabled, and reports it as not suspended.
- */
 @Suppress("unused")
 val openSystemGalleryPatch = patch(
     name = "Open gallery instead of Google Photos",
@@ -75,7 +61,6 @@ val openSystemGalleryPatch = patch(
             "Landroid/view/View;",
             "Landroid/graphics/Bitmap;"
         )
-        launchReview.ensureRegisters(2)
         launchReview.addInstructions(
             0,
             """
