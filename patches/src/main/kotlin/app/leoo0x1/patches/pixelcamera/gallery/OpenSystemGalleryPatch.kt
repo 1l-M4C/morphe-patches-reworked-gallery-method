@@ -16,10 +16,9 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 @Suppress("unused")
 val openSystemGalleryPatch = patch(
     name = "Open gallery instead of Google Photos",
-    description = "Preserves Pixel Camera's selected-photo URI and thumbnail transition, " +
-        "but removes the Google Photos-only restriction. Uses Android's standard REVIEW " +
-        "and REVIEW_SECURE actions so any installed gallery that supports those actions " +
-        "can handle the photo; no gallery package is hardcoded."
+    description = "Routes Pixel Camera's standard REVIEW and REVIEW_SECURE intents " +
+        "directly to com.nobloat.gallery while preserving the selected-photo URI and " +
+        "temporary read permission."
 ) {
     compatibleWith(COMPATIBILITY_PIXEL_CAMERA)
 
@@ -29,8 +28,7 @@ val openSystemGalleryPatch = patch(
         val reviewIntentFactory = mutableMethod("Lfvt;", "dc", "Z", "Z", "Z", "[J")
         reviewIntentFactory.addInstructions(0, "const/4 p1, 0x0")
 
-        // Remove Intent.setPackage("com.google.android.apps.photos") while retaining
-        // the intent action, secure-review extras, flags and returned Intent.
+        // Remove Intent.setPackage("com.google.android.apps.photos").
         val instructions = reviewIntentFactory.implementationOrThrow.instructions
         val packageRestrictionIndex = instructions.indexOfFirst { instruction ->
             val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
@@ -47,13 +45,11 @@ val openSystemGalleryPatch = patch(
         mutableMethod("Lthz;", "a")
             .replaceConstString("com.google.android.apps.photos", "com.google.android.GoogleCamera")
 
-        // The original flow checks these before it runs the transition callback.
         // Photos is no longer required, so treat the review service as enabled/not paused.
         mutableMethod("Lthz;", "c").addInstructions(0, "const/4 v0, 0x1\nreturn v0")
         mutableMethod("Lthz;", "d").stubReturnValue()
 
-        // Carry the selected primary URI in ClipData as well as Intent.data so Android
-        // propagates the temporary read grant to compatible gallery activities.
+        // Carry the selected URI and explicitly route the review intent to the user's gallery.
         val launchReview = mutableMethod(
             "Lmbw;",
             "e",
@@ -72,11 +68,12 @@ val openSystemGalleryPatch = patch(
                 invoke-virtual {p1, v1}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
                 const/4 v0, 0x1
                 invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+                const-string v0, "com.nobloat.gallery"
+                invoke-virtual {p1, v0}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
             """.trimIndent()
         )
 
-        // resolveActivity() is subject to Android 11+ package visibility. Declare
-        // queries by action, not by package, so all compatible gallery handlers are visible.
+        // Declare the review actions for Android 11+ package visibility.
         resourceXml("AndroidManifest.xml").use { manifest ->
             val queries = manifest.elements("queries").firstOrNull()
                 ?: manifest.root.insertChild(0, "queries")
