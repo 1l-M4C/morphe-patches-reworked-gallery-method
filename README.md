@@ -1,36 +1,24 @@
-# 👋🧩 Leoo0x1 Morphe Patches
+Rework of Leoo0x1 Morphe Patches exclusively for the pixel camera
 
-Morphe patches for apps I use.
+Leoo0x1's google photos restrictions removal and support to third-party galleries remain unchanged but now it:
 
-## ❓ About
+Preserves the selected photo (Passes the actual URI of the selected filmstrip item, so the gallery can open the photo the user tapped rather than simply opening its main screen.)
 
-Patches for apps I like.
+Improves URI permissions (Adds the selected photo URI to the intent's ClipData and explicitly requests read access, helping the receiving gallery access the image.)
 
-Currently one universal patch, **MicroG support**: it redirects Google Play services to
-[microG RE](https://github.com/MorpheApp/MicroG-RE), so apps work on devices without Google
-Play services (for example GrapheneOS). microG RE must be installed, with Cloud Messaging turned on
-for push notifications. Every app that uses Play services needs its own patched APK, only the
-patched app talks to microG.
+Preserves the thumbnail transition (Retains Pixel Camera's existing filmstrip and shared-element transition behavior.)
 
-### How to use these patches
+Removes the Google Photos dependency checks (Allows the review flow to proceed without requiring Google Photos to be installed, enabled, or unsuspended.)
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/Leoo0x1/morphe-patches
+Supports secure review actions (Keeps the camera's standard secure-review intent path.)
 
-<a href="https://morphe.software/add-source?github=Leoo0x1/morphe-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
-</a>
+### Compatibility
 
-## 🩹 Patches list
+Designed for compatible Google Pixel Camera versions supported by the Morphe patch.
 
-<!-- PATCHES_START -->
-> **[v1.2.0](https://github.com/Leoo0x1/morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**24 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+The receiving gallery must support Android's standard review intents and be able to access the supplied media URI.
 
-| # | App | Patches | Version | Package |
-|---|---|---|---|---|
-| 1 | [**Discord**](PATCHES.md#discord-comdiscord) | 14 | `351.11 - Stable` | [`com.discord`](https://play.google.com/store/apps/details?id=com.discord) |
-| 2 | [**Pixel Camera**](PATCHES.md#pixel-camera-comgoogleandroidgooglecamera) | 9 | `11.3.038.1034874806.21` | [`com.google.android.GoogleCamera`](https://play.google.com/store/apps/details?id=com.google.android.GoogleCamera) |
-| 3 | [**Universal**](PATCHES.md#universal) | 1 | — | — |
-<!-- PATCHES_END -->
+Note: The URI permission changes are an attempted compatibility fix and still require build and device testing.
 
 ### 🛠️ Building locally
 
