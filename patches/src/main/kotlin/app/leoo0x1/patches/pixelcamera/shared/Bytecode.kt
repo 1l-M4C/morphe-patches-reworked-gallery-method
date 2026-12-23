@@ -10,6 +10,7 @@ import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import java.lang.reflect.Field
 
 /**
  * The method [name] of [classDescriptor] with the given smali [parameterTypes].
@@ -33,6 +34,24 @@ internal fun mutableMethod(
  */
 internal val MutableMethod.implementationOrThrow: MutableMethodImplementation
     get() = implementation ?: throw PatchException("The method $definingClass->$name has no body.")
+
+
+/**
+ * Adds local scratch registers while preserving parameter access through pN aliases.
+ */
+internal fun MutableMethod.ensureRegisters(needed: Int) {
+    val implementation = implementationOrThrow
+    if (needed <= 0) return
+    val field = registerCountField ?: throw PatchException(
+        "MutableMethodImplementation has no registerCount field; dexlib2 layout changed."
+    )
+    field.setInt(implementation, implementation.registerCount + needed)
+}
+
+private val registerCountField: Field? = run {
+    MutableMethodImplementation::class.java.getDeclaredField("registerCount")
+        .apply { isAccessible = true }
+}
 
 /**
  * Makes a void method return immediately without doing anything. The original body stays as
