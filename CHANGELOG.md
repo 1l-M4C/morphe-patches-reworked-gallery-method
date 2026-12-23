@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.0...v1.0.1) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **pixelcamera:** publish updated gallery routing patch ([c668942](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/commit/c668942abcd177d60ecc5c5dda572f3489ed2874))
+
 ## 1.0.0 (2026-12-23)
 
 ### ✨ New Features

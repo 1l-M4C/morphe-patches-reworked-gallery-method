@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0** (`main`) · **24 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.1** (`main`) · **24 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -40,7 +40,7 @@
 | **Disable app backup** | Turns off Android backup and removes Pixel Camera's custom backup agent, so its settings, databases and serialised camera data can no longer be uploaded through cloud backup or copied during device transfer. |
 | **Disable optional background components** | Disables legacy Google Analytics v4, the Compose preview debug activity, retail-demo and Pact camera servers, Wear remote control, the Sideline camera-HAL updater and KeepAlive prewarm jobs. Wear remote shutter, Google Photos camera-server integration and retail-demo mode stop working; the camera itself is unaffected. |
 | **Harden exported components** | Stops other apps from accessing Pixel Camera's exported debug providers, Pact camera server, Wear remote control, ProcessingBoost/retail demo services and store marketing deep-link alias. The components keep working inside the app. |
-| **Open gallery instead of Google Photos** | Preserves Pixel Camera's selected-photo URI and thumbnail transition, but removes the Google Photos-only restriction. Uses Android's standard REVIEW and REVIEW_SECURE actions so any installed gallery that supports those actions can handle the photo; no gallery package is hardcoded. |
+| **Open gallery instead of Google Photos** | Routes Pixel Camera's thumbnail review intent to NoBloat Gallery by package name, preserving the selected-photo URI and temporary read permission. |
 | **Remove privacy-invasive permissions** | Removes 19 permissions Pixel Camera only needs for geotagging, nearby Wi-Fi/local network features, Wear casting, the Sideline HAL updater, Primes storage metrics, Camera Coach (AICore) and C2PA timestamps. Camera, microphone and media permissions stay so the app still opens and captures normally. |
 
 ---
