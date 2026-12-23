@@ -1,3 +1,4 @@
+!! WORK IN PROGRESS !!
 Rework of Leoo0x1 Morphe Patches exclusively for the pixel camera
 
 Leoo0x1's google photos restrictions removal and support to third-party galleries remain unchanged but now it:
