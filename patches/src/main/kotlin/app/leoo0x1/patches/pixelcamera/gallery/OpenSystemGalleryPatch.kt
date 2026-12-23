@@ -81,7 +81,8 @@ val openSystemGalleryPatch = patch(
             """
                 invoke-virtual {p1}, Landroid/content/Intent;->getData()Landroid/net/Uri;
                 move-result-object v0
-                invoke-static {v0}, Landroid/content/ClipData;->newRawUri(Ljava/lang/CharSequence;Landroid/net/Uri;)Landroid/content/ClipData;
+                const/4 v1, 0x0
+                invoke-static {v1, v0}, Landroid/content/ClipData;->newRawUri(Ljava/lang/CharSequence;Landroid/net/Uri;)Landroid/content/ClipData;
                 move-result-object v1
                 invoke-virtual {p1, v1}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
                 const/4 v0, 0x1
