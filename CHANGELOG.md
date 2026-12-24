@@ -1,3 +1,9 @@
+## [1.0.4](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.3...v1.0.4) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* show the fork's own name in Morphe ([fa92f41](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/commit/fa92f417bea91c1b00ea68a78f38ea43ac7b1f3c))
+
 ## [1.0.3](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.2...v1.0.3) (2026-12-24)
 
 ### 🐛 Bug Fixes

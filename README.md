@@ -30,7 +30,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 
 https://github.com/Leoo0x1/morphe-patches
 <!-- PATCHES_START -->
-> **[v1.2.0](https://github.com/Leoo0x1/morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**24 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.4](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/releases/tag/v1.0.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**24 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
