@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.1...v1.0.2) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **pixelcamera:** support renamed camera package and any gallery ([a1e37e5](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/commit/a1e37e5ef384d4f6f0dc12eac7067c5c136e34ce))
+
 ## [1.0.1](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.0...v1.0.1) (2026-12-23)
 
 ### 🐛 Bug Fixes
