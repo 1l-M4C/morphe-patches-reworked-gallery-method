@@ -14,12 +14,12 @@ group = "app.template"
 
 patches {
     about {
-        name = "Leoo0x1 Patches"
-        description = "Morphe patches for apps I use"
-        source = "https://github.com/Leoo0x1/morphe-patches"
-        author = "Leoo0x1"
-        contact = "https://github.com/Leoo0x1/morphe-patches/issues"
-        website = "https://github.com/Leoo0x1/morphe-patches"
+                name = "1l-M4C Patches"
+        description = "Pixel Camera gallery patches, based on Leoo0x1's Morphe patches"
+        source = "https://github.com/1l-M4C/morphe-patches-reworked-gallery-method"
+        author = "1l-M4C"
+        contact = "https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/issues"
+        website = "https://github.com/1l-M4C/morphe-patches-reworked-gallery-method"
         license = "GPLv3"
     }
 }
