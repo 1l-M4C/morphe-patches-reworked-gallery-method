@@ -26,7 +26,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
-## 🩹 Leo's Patches list:
+### Leo's Patches list:
 
 https://github.com/Leoo0x1/morphe-patches
 <!-- PATCHES_START -->
@@ -46,7 +46,7 @@ The receiving gallery must support Android's standard review intents and be able
 
 Note: The URI permission changes are an attempted compatibility fix and still require build and device testing.
 
-### 🛠️ Building locally
+### Building locally
 
 - Run `./gradlew buildAndroid`
 - The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
@@ -55,6 +55,6 @@ Note: The URI permission changes are an attempted compatibility fix and still re
 
 See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
 
-## 📜 License
+## Licenses
 
 Leoo0x1 and 1l-M4C Patches are licensed under the [GNU General Public License v3.0](LICENSE)
