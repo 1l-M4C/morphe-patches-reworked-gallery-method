@@ -56,6 +56,7 @@ val openSystemGalleryPatch = patch(
         // Photos is no longer required, so treat the review service as enabled/not paused.
         mutableMethod("Lthz;", "c").addInstructions(0, "const/4 v0, 0x1\nreturn v0")
         mutableMethod("Lthz;", "d").stubReturnValue()
+        mutableMethod("Lthz;", "b").stubReturnValue()
 
         // Carry the selected URI and explicitly route the review intent to the user's gallery.
         val launchReview = mutableMethod(
