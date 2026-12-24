@@ -15,7 +15,7 @@ Supports secure review actions (Keeps the camera's standard secure-review intent
 
 ## * IMPORTANT MUST READ *
 
-for the app to work properly you MUST patch the app with morphe patcher or if really you wanna try with other patchers, you must rename the package in: com.google.android.GoogleCamera.morphe in ANY other way the app will FAIL to open the thumbnails
+for the app to work properly you MUST patch the app with morphe patcher and in the morphe patches MUSt select "Clone app" option and leave it on default settings in ANY other way the app will probably FAIL to open the thumbnails, if really you wanna try with other patchers, you must rename the package in: com.google.android.GoogleCamera.morphe and the result isn't guaranteed in this case.
 
 ### How to use these patches
 
