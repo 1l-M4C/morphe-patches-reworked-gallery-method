@@ -1,3 +1,9 @@
+## [1.0.3](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.2...v1.0.3) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **pixelcamera:** disable the Google Photos shared element transition ([4f7f322](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/commit/4f7f32253758515965c0baf206628d40fe17442d))
+
 ## [1.0.2](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.1...v1.0.2) (2026-12-24)
 
 ### 🐛 Bug Fixes
