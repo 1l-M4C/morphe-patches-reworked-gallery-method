@@ -16,7 +16,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 @Suppress("unused")
 val openSystemGalleryPatch = patch(
     name = "Open gallery instead of Google Photos",
-    description = "Routes Pixel Camera's thumbnail review intent to NoBloat Gallery by package name, " +
+    description = "Routes Pixel Camera's thumbnail review intent to 3rd party gallery app, " +
         "preserving the selected-photo URI and temporary read permission."
 ) {
     compatibleWith(COMPATIBILITY_PIXEL_CAMERA)
@@ -39,10 +39,20 @@ val openSystemGalleryPatch = patch(
         }
         reviewIntentFactory.replaceInstruction(packageRestrictionIndex, "nop")
 
-        // thz.a() is used by the original flow as a Photos-installed check and for
-        // version metadata. Point it at Pixel Camera itself so it remains non-null.
-        mutableMethod("Lthz;", "a")
-            .replaceConstString("com.google.android.apps.photos", "com.google.android.GoogleCamera")
+     mutableMethod("Lthz;", "a").addInstructions(
+    0,
+    """
+        iget-object v0, p0, Lthz;->b:Landroid/content/Context;
+        invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+        move-result-object v1
+        invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+        move-result-object v0
+        const/4 v2, 0x0
+        invoke-virtual {v0, v1, v2}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+        move-result-object v0
+        return-object v0
+    """.trimIndent()
+)
 
         // Photos is no longer required, so treat the review service as enabled/not paused.
         mutableMethod("Lthz;", "c").addInstructions(0, "const/4 v0, 0x1\nreturn v0")
@@ -67,8 +77,6 @@ val openSystemGalleryPatch = patch(
                 invoke-virtual {p1, v1}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
                 const/4 v0, 0x1
                 invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-                const-string v0, "com.nobloat.gallery"
-                invoke-virtual {p1, v0}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
             """.trimIndent()
         )
 
