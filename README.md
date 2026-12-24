@@ -15,7 +15,7 @@ Supports secure review actions (Keeps the camera's standard secure-review intent
 
 ## * IMPORTANT MUST READ *
 
-for the app to work properly you MUST patch the app with morphe patcher and in the morphe patches MUSt select "Clone app" option and leave it on default settings in ANY other way the app will probably FAIL to open the thumbnails, if really you wanna try with other patchers, you must rename the package in: com.google.android.GoogleCamera.morphe and the result isn't guaranteed in this case.
+for the app to work properly you should patch the app with morphe patcher and in the morphe patches MUST select "Clone app" option and leave it on default settings in ANY other way the app will probably FAIL to open the thumbnails, if really you wanna try with other patchers, you must rename the package in: com.google.android.GoogleCamera.morphe and the result isn't guaranteed in this case.
 
 ### How to use these patches
 
@@ -37,6 +37,7 @@ https://github.com/Leoo0x1/morphe-patches
 | 1 | [**Discord**](PATCHES.md#discord-comdiscord) | 14 | `351.11 - Stable` | [`com.discord`](https://play.google.com/store/apps/details?id=com.discord) |
 | 2 | [**Pixel Camera**](PATCHES.md#pixel-camera-comgoogleandroidgooglecamera) | 9 | `11.3.038.1034874806.21` | [`com.google.android.GoogleCamera`](https://play.google.com/store/apps/details?id=com.google.android.GoogleCamera) |
 | 3 | [**Universal**](PATCHES.md#universal) | 1 | — | — |
+<!-- PATCHES_END -->
 
 ### Compatibility
 
