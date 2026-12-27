@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.4...v1.1.0) (2026-12-27)
+
+### ✨ New Features
+
+* **pixelcamera:** allow gallery previews of processing photos ([a85c88a](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/commit/a85c88af5ccbd5278fc76c4a08ded156aadfa72b))
+
 ## [1.0.4](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.3...v1.0.4) (2026-12-24)
 
 ### 🐛 Bug Fixes
