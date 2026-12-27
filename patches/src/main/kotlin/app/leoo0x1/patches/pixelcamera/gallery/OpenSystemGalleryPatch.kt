@@ -6,6 +6,9 @@ import app.leoo0x1.patches.pixelcamera.shared.implementationOrThrow
 import app.leoo0x1.patches.pixelcamera.shared.stubReturnValue
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
@@ -57,6 +60,18 @@ val openSystemGalleryPatch = patch(
         mutableMethod("Lthz;", "c").addInstructions(0, "const/4 v0, 0x1\nreturn v0")
         mutableMethod("Lthz;", "d").stubReturnValue()
         mutableMethod("Lthz;", "b").stubReturnValue()
+val trustCheck = mutableMethod("Lkte;", "a", "Ljava/lang/String;")
+trustCheck.addInstructionsWithLabels(
+    0,
+    """
+        const-string v0, "com.nobloat.gallery"
+        invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+        move-result v0
+        if-eqz v0, :original
+        return v0
+    """.trimIndent(),
+    ExternalLabel("original", trustCheck.getInstruction(0))
+)
 
         // Carry the selected URI and explicitly route the review intent to the user's gallery.
         val launchReview = mutableMethod(
