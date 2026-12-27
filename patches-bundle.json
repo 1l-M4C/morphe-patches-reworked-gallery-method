@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T19:07:21",
-  "description": "## [1.0.4](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.3...v1.0.4) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* show the fork's own name in Morphe ([fa92f41](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/commit/fa92f417bea91c1b00ea68a78f38ea43ac7b1f3c))",
-  "download_url": "https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/releases/download/v1.0.4/patches-1.0.4.mpp",
+  "created_at": "2026-12-27T20:12:19",
+  "description": "## [1.1.0](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/compare/v1.0.4...v1.1.0) (2026-12-27)\n\n### ✨ New Features\n\n* **pixelcamera:** allow gallery previews of processing photos ([a85c88a](https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/commit/a85c88af5ccbd5278fc76c4a08ded156aadfa72b))",
+  "download_url": "https://github.com/1l-M4C/morphe-patches-reworked-gallery-method/releases/download/v1.1.0/patches-1.1.0.mpp",
   "signature_download_url": "",
-  "version": "1.0.4"
+  "version": "1.1.0"
 }
